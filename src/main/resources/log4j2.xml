@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Configuration status="INFO">
     <Properties>
-        <Property name="basePath">C:/Users/x380/IdeaProjects/cg-hippodrome/logs</Property>
+        <!-- Let's make this work on every platform, avoiding the use of absolute paths -->
+        <!-- that are also dependent on a specific operative system -->
+        <Property name="basePath">./logs</Property>
         <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} %level %c: %msg%n</Property>
     </Properties>
 
