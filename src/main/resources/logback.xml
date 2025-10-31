@@ -26,11 +26,15 @@
     </appender>
 
     <!-- Root Logger -->
-    <root level="INFO">
+    <root level="DEBUG">
         <appender-ref ref="CONSOLE" />
         <appender-ref ref="FILE" />
     </root>
 
     <!-- Hippodrome Package Logger -->
-    <logger name="hippodrome" level="DEBUG" />
+    <!-- Because we are not using packages, there's no way we can create a package logger -->
+    <!-- We only can either create a logger for each class (using the class name), -->
+    <!-- Or leave the root logger alone, configured at DEBUG level -->
+    <!-- I'd opt for the latter -->
+    <!-- <logger name="hippodrome" level="DEBUG" /> -->
 </configuration>
