@@ -25,7 +25,9 @@ public class HorseTest {
     @ValueSource(strings = {"-", "-", "-"})
     void newHorseWithNegativeSpeedThrowsException(String name) {
         Exception exception = Assertions.assertThrows(IllegalArgumentException.class, () -> new Horse(name, -45, -200));
-        Assertions.assertEquals("Speed cannot be negative.", exception.getMessage(), "Speed cannot be negative.");
+        Assertions.assertEquals("Speed cannot be negative.", exception.getMessage(),
+            "'Speed cannot be negative.' was expected as the exception message");
+        // When using the 3 arguments assertEquals method, the last one is for the AssertionError message
     }
 
     @Test
@@ -46,7 +48,7 @@ public class HorseTest {
         // Test with initial distance
         Horse horse = new Horse("Houdini", 45, 200);
         Assertions.assertEquals(200, horse.getDistance());
-        
+
         // Test with default distance (0)
         Horse horse2 = new Horse("Spirit", 50);
         Assertions.assertEquals(0, horse2.getDistance());
@@ -61,17 +63,17 @@ public class HorseTest {
             double initialDistance = 100;
             double speed = 10;
             double expectedDistance = initialDistance + speed * expectedRandom;
-            
+
             // Setup mock for static method
             mockedStatic.when(() -> Horse.getRandomDouble(0.2, 0.9)).thenReturn(expectedRandom);
             Horse horse = new Horse("TestHorse", speed, initialDistance);
-            
+
             // When
             horse.move();
-            
+
             // Then
             mockedStatic.verify(() -> Horse.getRandomDouble(0.2, 0.9));
-            Assertions.assertEquals(expectedDistance, horse.getDistance(), 
+            Assertions.assertEquals(expectedDistance, horse.getDistance(),
                 "Distance should be updated with speed * random value");
         }
     }
