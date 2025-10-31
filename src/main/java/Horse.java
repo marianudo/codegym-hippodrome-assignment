@@ -1,45 +1,48 @@
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 import static java.util.Objects.isNull;
+
 public class Horse {
 
-    private static final Logger logger = LoggerFactory.getLogger(Hippodrome.class);
-    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-    private final LocalDateTime currentDateTime = LocalDateTime.now();
-    private final String formattedDateTime = currentDateTime.format(FORMATTER);
+    // Be careful with copy/paste ;)!!
+    private static final Logger logger = LoggerFactory.getLogger(Horse.class);
 
-    public LocalDateTime getCurrentDateTime() {
-        return currentDateTime;
-    }
+    // Like in the other classes, this logic will be dealt with by logback itself
+//    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+//    private final LocalDateTime currentDateTime = LocalDateTime.now();
+//    private final String formattedDateTime = currentDateTime.format(FORMATTER);
+//
+//    public LocalDateTime getCurrentDateTime() {
+//        return currentDateTime;
+//    }
+
     private final String name;
     private final double speed;
     private double distance;
 
     public Horse(String name, double speed, double distance) {
         if (isNull(name)) {
-            logger.error("{} Name is null.", formattedDateTime);
+            logger.error("Name is null.");
             throw new IllegalArgumentException("Name cannot be null.");
 
         } else if (name.isBlank()) {
-            logger.error("{} Name is blank.", formattedDateTime);
+            logger.error("Name is blank.");
             throw new IllegalArgumentException("Name cannot be blank.");
         }
         if (speed < 0) {
-            logger.error("{} Speed is negative", formattedDateTime);
+            logger.error("Speed is negative");
             throw new IllegalArgumentException("Speed cannot be negative.");
         }
         if (distance < 0) {
-            logger.error("{} Distance is negative", formattedDateTime);
+            logger.error("Distance is negative");
             throw new IllegalArgumentException("Distance cannot be negative.");
         }
 
         this.name = name;
         this.speed = speed;
         this.distance = distance;
-        logger.debug("{} Horse created: {}", formattedDateTime, name);
+        logger.debug("Horse created: {}", name);
     }
 
     public Horse(String name, double speed) {
